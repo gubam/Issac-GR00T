@@ -1,0 +1,52 @@
+{
+    "state": {
+        "arm": {
+            "start": 0,
+            "end": 20,
+            "original_key": "observation.state"
+        },
+        "left_hand": {
+            "start": 20,
+            "end": 40,
+            "original_key": "observation.state"
+        },
+        "right_hand": {
+            "start": 40,
+            "end": 60,
+            "original_key": "observation.state"
+        }
+    },
+    "action": {
+        "arm": {
+            "start": 0,
+            "end": 20,
+            "original_key": "action"
+        },
+        "left_hand": {
+            "start": 20,
+            "end": 40,
+            "original_key": "action"
+        },
+        "right_hand": {
+            "start": 40,
+            "end": 60,
+            "original_key": "action"
+        }
+    },
+    "video": {
+        "front": {
+            "original_key": "observation.images.front"
+        },
+        "left_wrist": {
+            "original_key": "observation.images.left_wrist"
+        },
+        "right_wrist": {
+            "original_key": "observation.images.right_wrist"
+        }
+    },
+    "annotation": {
+        "task_description": {
+            "original_key": "task_index"
+        }
+    }
+}

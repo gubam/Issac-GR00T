@@ -9,44 +9,27 @@ from gr00t.data.types import (
 )
 
 
-so100_config = {
+dual_arm_config = {
     "video": ModalityConfig(
         delta_indices=[0],
-        modality_keys=["front", "wrist"],
+        modality_keys=["front", "left_wrist", "right_wrist"],
     ),
     "state": ModalityConfig(
         delta_indices=[0],
-        modality_keys=[
-            "single_arm",
-            "gripper",
-        ],
+        modality_keys=["arm","left_hand","right_hand"],
+        sin_cos_embedding_keys=["arm"],
     ),
     "action": ModalityConfig(
-        delta_indices=[
-            0,
-            1,
-            2,
-            3,
-            4,
-            5,
-            6,
-            7,
-            8,
-            9,
-            10,
-            11,
-            12,
-            13,
-            14,
-            15,
-        ],
-        modality_keys=[
-            "single_arm",
-            "gripper",
-        ],
+        delta_indices=list(range(0, 30)),
+        modality_keys=["arm","left_hand","right_hand"],
         action_configs=[
             ActionConfig(
                 rep=ActionRepresentation.RELATIVE,
+                type=ActionType.NON_EEF,
+                format=ActionFormat.DEFAULT,
+            ),
+            ActionConfig(
+                rep=ActionRepresentation.ABSOLUTE,
                 type=ActionType.NON_EEF,
                 format=ActionFormat.DEFAULT,
             ),
@@ -59,8 +42,8 @@ so100_config = {
     ),
     "language": ModalityConfig(
         delta_indices=[0],
-        modality_keys=["annotation.human.task_description"],
+        modality_keys=["annotation.task_description"],
     ),
 }
 
-register_modality_config(so100_config, embodiment_tag=EmbodimentTag.NEW_EMBODIMENT)
+register_modality_config(dual_arm_config, embodiment_tag=EmbodimentTag.NEW_EMBODIMENT)
