@@ -24,7 +24,7 @@ dual_arm_config = {
         modality_keys=["arm","left_hand","right_hand"],
         action_configs=[
             ActionConfig(
-                rep=ActionRepresentation.RELATIVE,
+                rep=ActionRepresentation.ABSOLUTE,
                 type=ActionType.NON_EEF,
                 format=ActionFormat.DEFAULT,
             ),

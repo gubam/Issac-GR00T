@@ -6,11 +6,11 @@ export NUM_GPUS=1
 CUDA_VISIBLE_DEVICES=0 python \
     gr00t/experiment/launch_finetune.py \
     --base_model_path nvidia/GR00T-N1.6-3B \
-    --dataset_path  dataset/upper_body_binary-v3.0 \
-    --modality_config_path examples/upper_body/upper_body_config.py \
+    --dataset_path  dataset \
+    --modality_config_path examples/tesollo_upper_body/config.py \
     --embodiment_tag NEW_EMBODIMENT \
     --num_gpus $NUM_GPUS \
-    --output_dir /tmp/dual_arm_finetune \
+    --output_dir /checkpoints/upper_body_finetune \
     --save_steps 10000 \
     --save_total_limit 3 \
     --max_steps 30000 \
@@ -18,6 +18,6 @@ CUDA_VISIBLE_DEVICES=0 python \
     --weight_decay 1e-5 \
     --learning_rate 1e-4 \
     --use_wandb \
-    --global_batch_size 8 \
+    --global_batch_size 32 \
     --color_jitter_params brightness 0.3 contrast 0.4 saturation 0.5 hue 0.08 \
     --dataloader_num_workers 4
